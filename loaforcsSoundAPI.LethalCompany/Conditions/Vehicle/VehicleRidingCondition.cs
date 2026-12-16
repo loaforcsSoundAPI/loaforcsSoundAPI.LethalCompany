@@ -1,14 +1,13 @@
 using System.Collections.Generic;
 using loaforcsSoundAPI.Core.Data;
 using loaforcsSoundAPI.LethalCompany.Conditions.Contexts;
-using loaforcsSoundAPI.SoundPacks.Data;
 using loaforcsSoundAPI.SoundPacks.Data.Conditions;
 
 namespace loaforcsSoundAPI.LethalCompany.Conditions.Vehicle;
 
 [SoundAPICondition("LethalCompany:vehicle:riding")]
 public class VehicleRidingCondition : Condition<VehicleContext> {
-    public List<EnumReference<RiderType>> Value { get; private set; }
+    public List<RiderType> Value { get; private set; }
 
     /// <inheritdoc/>
     public override bool EvaluateWithContext(VehicleContext context) {
@@ -21,7 +20,7 @@ public class VehicleRidingCondition : Condition<VehicleContext> {
             : context.Vehicle.physicsRegion.hasLocalPlayer ? RiderType.IN_BACK // TODO: Can match while on top or at the front.
             : RiderType.NONE;
 
-        return Value.FindIndex(it => it.Value == currentRiderType) != -1;
+        return Value.FindIndex(it => it == currentRiderType) != -1;
     }
 
     /// <inheritdoc/>

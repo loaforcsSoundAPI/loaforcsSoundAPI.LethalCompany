@@ -1,13 +1,12 @@
 ﻿using System.Collections.Generic;
 using loaforcsSoundAPI.Core.Data;
-using loaforcsSoundAPI.SoundPacks.Data;
 using loaforcsSoundAPI.SoundPacks.Data.Conditions;
 
 namespace loaforcsSoundAPI.LethalCompany.Conditions.Ship;
 
 [SoundAPICondition("LethalCompany:ship:state")]
 public class ShipStateCondition : Condition {
-	public List<EnumReference<ShipStateType>> Value { get; private set; }
+	public List<ShipStateType> Value { get; private set; }
 
 	public override bool Evaluate(IContext context) {
 		if (!StartOfRound.Instance) return false;
@@ -17,7 +16,7 @@ public class ShipStateCondition : Condition {
 			: StartOfRound.Instance.shipHasLanded ? ShipStateType.LANDED
 			: ShipStateType.LANDING;
 
-		return Value.FindIndex(it => it.Value == currentShipState) != -1;
+		return Value.FindIndex(it => it == currentShipState) != -1;
 	}
 
 	/// <inheritdoc/>

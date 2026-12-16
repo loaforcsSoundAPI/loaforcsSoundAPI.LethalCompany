@@ -1,14 +1,13 @@
 using System.Collections.Generic;
 using loaforcsSoundAPI.Core.Data;
 using loaforcsSoundAPI.LethalCompany.Conditions.Contexts;
-using loaforcsSoundAPI.SoundPacks.Data;
 using loaforcsSoundAPI.SoundPacks.Data.Conditions;
 
 namespace loaforcsSoundAPI.LethalCompany.Conditions.Ship;
 
 [SoundAPICondition("LethalCompany:dropship:state")]
 public class ShipDeliveryCondition : Condition<DropshipContext> {
-    public List<EnumReference<DropshipStateType>> Value { get; private set; }
+    public List<DropshipStateType> Value { get; private set; }
 
     /// <inheritdoc/>
     public override bool EvaluateWithContext(DropshipContext context) {
@@ -21,7 +20,7 @@ public class ShipDeliveryCondition : Condition<DropshipContext> {
             : context.Dropship.untetheredVehicle ? DropshipStateType.DROPPED_VEHICLE
             : DropshipStateType.LEAVING;
 
-        return Value.FindIndex(it => it.Value == currentDropshipState) != -1;
+        return Value.FindIndex(it => it == currentDropshipState) != -1;
     }
 
     /// <inheritdoc/>
