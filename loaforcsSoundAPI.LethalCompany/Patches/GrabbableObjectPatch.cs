@@ -5,12 +5,17 @@ using UnityEngine;
 
 namespace loaforcsSoundAPI.LethalCompany.Patches;
 
-[HarmonyPatch(typeof(GrabbableObject))]
+[HarmonyPatch]
 static class GrabbableObjectPatch {
-    [HarmonyPatch(nameof(GrabbableObject.Start)), HarmonyPrefix]
+    [HarmonyPatch(typeof(GrabbableObject), nameof(GrabbableObject.Start)), HarmonyPrefix]
     static void UpdateItemContexts(GrabbableObject __instance) {
         foreach (AudioSource source in __instance.GetComponentsInChildren<AudioSource>(includeInactive: true)) {
             AudioSourceAdditionalData.GetOrCreate(source).CurrentContext = new ItemContext(source, __instance);
         }
+    }
+
+    [HarmonyPatch(typeof(HUDManager), nameof(HUDManager.AddNewScrapFoundToDisplay)), HarmonyPrefix]
+    static void OnBroughtToShip(GrabbableObject GObject) {
+        ItemContext.LastItemCollected = GObject;
     }
 }

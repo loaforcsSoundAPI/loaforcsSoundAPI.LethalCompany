@@ -9,14 +9,21 @@ namespace loaforcsSoundAPI.LethalCompany.Conditions.Scrap;
 [SoundAPICondition("LethalCompany:item:name")]
 [SoundAPICondition("LethalCompany:scrap:name")]
 public class ItemNameCondition : Condition<ItemContext> {
-    public List<ItemContentReference> Value { get; private set; }
+	public List<ItemContentReference> Value { get; private set; }
 
-    /// <inheritdoc/>
-    public override bool EvaluateWithContext(ItemContext context) {
-        if (!context.Item) return false;
+	/// <inheritdoc/>
+	public override bool EvaluateWithContext(ItemContext context) {
+		if (!context.Item) return false;
 
-        return Value.Find(it => it.Value == context.Item.itemProperties) != null;
-    }
+		return Value.Find(it => it.Value == context.Item.itemProperties) != null;
+	}
+
+	/// <inheritdoc/>
+	public override bool EvaluateFallback(IContext context) {
+		if (!ItemContext.LastItemCollected) return false;
+
+		return EvaluateWithContext(new ItemContext(context?.Source, ItemContext.LastItemCollected));
+	}
 
 	/// <inheritdoc/>
 	public override List<IValidatable.ValidationResult> Validate() {

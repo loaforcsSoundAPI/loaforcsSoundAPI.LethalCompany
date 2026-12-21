@@ -5,6 +5,7 @@ using loaforcsSoundAPI.SoundPacks.Data.Conditions;
 
 namespace loaforcsSoundAPI.LethalCompany.Conditions.Ship;
 
+[SoundAPICondition("LethalCompany:ship:delivery")]
 [SoundAPICondition("LethalCompany:dropship:state")]
 public class ShipDeliveryCondition : Condition<DropshipContext> {
     public List<DropshipStateType> Value { get; private set; }
@@ -34,7 +35,7 @@ public class ShipDeliveryCondition : Condition<DropshipContext> {
 	public override List<IValidatable.ValidationResult> Validate() {
 		if (Value == null || Value.Count == 0) {
 			return [
-				new IValidatable.ValidationResult(IValidatable.ResultType.FAIL, $"Value field for one \"LethalCompany:ship:delivery\" condition in SoundPack '{Pack.Name}' is empty or missing!")
+				new IValidatable.ValidationResult(IValidatable.ResultType.FAIL, $"Value field for one \"LethalCompany:ship:delivery\" or \"LethalCompany:dropship:state\" condition in SoundPack '{Pack.Name}' is empty or missing!")
 			];
 		}
 
