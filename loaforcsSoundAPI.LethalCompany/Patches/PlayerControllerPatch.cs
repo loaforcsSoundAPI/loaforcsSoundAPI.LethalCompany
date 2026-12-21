@@ -21,7 +21,12 @@ static class PlayerControllerPatch {
 		}
 
 		foreach (AudioSource source in __instance.GetComponentsInChildren<AudioSource>(includeInactive: true)) {
-			AudioSourceAdditionalData.GetOrCreate(source).CurrentContext = new PlayerContext(source, __instance); ;
+			AudioSourceAdditionalData.GetOrCreate(source).CurrentContext = new PlayerContext(source, __instance);
 		}
+	}
+
+	[HarmonyPatch(nameof(PlayerControllerB.ConnectClientToPlayerObject)), HarmonyPrefix]
+	static void UpdateFallbackPlayer(PlayerControllerB __instance) {
+		PlayerContext.FallbackPlayer = new PlayerContext(null, __instance);
 	}
 }

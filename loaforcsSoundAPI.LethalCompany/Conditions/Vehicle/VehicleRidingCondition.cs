@@ -25,21 +25,22 @@ public class VehicleRidingCondition : Condition<VehicleContext> {
 
     /// <inheritdoc/>
     public override bool EvaluateFallback(IContext context) {
-        if (!VehicleContext.FallbackVehicle) return false;
+        if (VehicleContext.FallbackVehicle == null) return false;
+        if (!VehicleContext.FallbackVehicle.Vehicle) return false;
 
-        return EvaluateWithContext(new VehicleContext(context?.Source, VehicleContext.FallbackVehicle));
+        return EvaluateWithContext(VehicleContext.FallbackVehicle);
     }
 
-	/// <inheritdoc/>
-	public override List<IValidatable.ValidationResult> Validate() {
-		if (Value == null || Value.Count == 0) {
-			return [
-				new IValidatable.ValidationResult(IValidatable.ResultType.FAIL, $"Value field for one \"LethalCompany:vehicle:riding\" condition in SoundPack '{Pack.Name}' is empty or missing!")
-			];
-		}
+    /// <inheritdoc/>
+    public override List<IValidatable.ValidationResult> Validate() {
+        if (Value == null || Value.Count == 0) {
+            return [
+                new IValidatable.ValidationResult(IValidatable.ResultType.FAIL, $"Value field for one \"LethalCompany:vehicle:riding\" condition in SoundPack '{Pack.Name}' is empty or missing!")
+            ];
+        }
 
-		return [];
-	}
+        return [];
+    }
 }
 
 public enum RiderType : byte {

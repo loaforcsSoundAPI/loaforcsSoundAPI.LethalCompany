@@ -26,21 +26,22 @@ public class ShipDeliveryCondition : Condition<DropshipContext> {
 
     /// <inheritdoc/>
     public override bool EvaluateFallback(IContext context) {
-        if (!DropshipContext.FallbackDropship) return false;
+        if (DropshipContext.FallbackDropship == null) return false;
+        if (!DropshipContext.FallbackDropship.Dropship) return false;
 
-        return EvaluateWithContext(new DropshipContext(context?.Source, DropshipContext.FallbackDropship));
+        return EvaluateWithContext(DropshipContext.FallbackDropship);
     }
 
-	/// <inheritdoc/>
-	public override List<IValidatable.ValidationResult> Validate() {
-		if (Value == null || Value.Count == 0) {
-			return [
-				new IValidatable.ValidationResult(IValidatable.ResultType.FAIL, $"Value field for one \"LethalCompany:ship:delivery\" or \"LethalCompany:dropship:state\" condition in SoundPack '{Pack.Name}' is empty or missing!")
-			];
-		}
+    /// <inheritdoc/>
+    public override List<IValidatable.ValidationResult> Validate() {
+        if (Value == null || Value.Count == 0) {
+            return [
+                new IValidatable.ValidationResult(IValidatable.ResultType.FAIL, $"Value field for one \"LethalCompany:ship:delivery\" or \"LethalCompany:dropship:state\" condition in SoundPack '{Pack.Name}' is empty or missing!")
+            ];
+        }
 
-		return [];
-	}
+        return [];
+    }
 }
 
 public enum DropshipStateType : byte {

@@ -32,8 +32,9 @@ public class ShipDoorStateCondition : Condition<ShipDoorContext> {
 
     /// <inheritdoc/>
     public override bool EvaluateFallback(IContext context) {
-        if (!ShipDoorContext.FallbackShipDoor) return false;
+        if (ShipDoorContext.FallbackShipDoor == null) return false;
+        if (!ShipDoorContext.FallbackShipDoor.ShipDoor) return false;
 
-        return EvaluateWithContext(new ShipDoorContext(context?.Source, ShipDoorContext.FallbackShipDoor));
+        return EvaluateWithContext(ShipDoorContext.FallbackShipDoor);
     }
 }

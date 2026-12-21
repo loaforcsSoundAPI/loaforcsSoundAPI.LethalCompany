@@ -4,7 +4,9 @@ using UnityEngine;
 
 namespace loaforcsSoundAPI.LethalCompany.Conditions.Contexts;
 
-public struct PlayerContext(AudioSource source, PlayerControllerB player) : IContext {
-	public readonly AudioSource Source => source;
-	public readonly PlayerControllerB Player => player;
+public class PlayerContext(AudioSource source, PlayerControllerB player) : IContext {
+	public static PlayerContext FallbackPlayer { get; internal set; }
+
+	public AudioSource Source => source;
+	public PlayerControllerB Player => player;
 }

@@ -9,7 +9,7 @@ namespace loaforcsSoundAPI.LethalCompany.Patches;
 static class HangarShipDoorPatch {
     [HarmonyPatch(nameof(HangarShipDoor.Start)), HarmonyPrefix]
     static void UpdateEnemyContexts(HangarShipDoor __instance) {
-        ShipDoorContext.FallbackShipDoor = __instance;
+        ShipDoorContext.FallbackShipDoor = new ShipDoorContext(null, __instance);
 
         foreach (AudioSource source in __instance.GetComponentsInChildren<AudioSource>(includeInactive: true)) {
             AudioSourceAdditionalData.GetOrCreate(source).CurrentContext = new ShipDoorContext(source, __instance);

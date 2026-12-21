@@ -19,8 +19,9 @@ public class ItemValueCondition : Condition<ItemContext> {
 
     /// <inheritdoc/>
 	public override bool EvaluateFallback(IContext context) {
-        if (!ItemContext.LastItemCollected) return false;
+        if (ItemContext.LastItemCollected == null) return false;
+        if (!ItemContext.LastItemCollected.Item) return false;
 
-        return EvaluateWithContext(new ItemContext(context?.Source, ItemContext.LastItemCollected));
+        return EvaluateWithContext(ItemContext.LastItemCollected);
     }
 }

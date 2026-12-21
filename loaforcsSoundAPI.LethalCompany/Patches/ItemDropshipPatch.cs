@@ -9,10 +9,10 @@ namespace loaforcsSoundAPI.LethalCompany.Patches;
 static class ItemDropshipPatch {
     [HarmonyPatch(nameof(ItemDropship.Start)), HarmonyPostfix]
     static void UpdateDropshipContexts(ItemDropship __instance) {
-        DropshipContext.FallbackDropship = __instance;
+        DropshipContext.FallbackDropship = new DropshipContext(null, __instance);
 
         foreach (AudioSource source in __instance.GetComponentsInChildren<AudioSource>(includeInactive: true)) {
-            AudioSourceAdditionalData.GetOrCreate(source).CurrentContext = new DropshipContext(source, __instance); ;
+            AudioSourceAdditionalData.GetOrCreate(source).CurrentContext = new DropshipContext(source, __instance);
         }
     }
 }

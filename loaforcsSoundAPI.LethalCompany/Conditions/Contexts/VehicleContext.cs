@@ -3,8 +3,9 @@ using UnityEngine;
 
 namespace loaforcsSoundAPI.LethalCompany.Conditions.Contexts;
 
-public struct VehicleContext(AudioSource source, VehicleController vehicle) : IContext {
-    public static VehicleController FallbackVehicle { get; internal set; }
-    public readonly AudioSource Source => source;
-    public readonly VehicleController Vehicle => vehicle;
+public class VehicleContext(AudioSource source, VehicleController vehicle) : IContext {
+    public static VehicleContext FallbackVehicle { get; internal set; }
+
+    public AudioSource Source => source;
+    public VehicleController Vehicle => vehicle;
 }

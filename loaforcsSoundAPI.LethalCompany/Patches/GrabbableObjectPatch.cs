@@ -16,6 +16,6 @@ static class GrabbableObjectPatch {
 
     [HarmonyPatch(typeof(HUDManager), nameof(HUDManager.AddNewScrapFoundToDisplay)), HarmonyPrefix]
     static void OnBroughtToShip(GrabbableObject GObject) {
-        ItemContext.LastItemCollected = GObject;
+        ItemContext.LastItemCollected = new ItemContext(null, GObject);
     }
 }
