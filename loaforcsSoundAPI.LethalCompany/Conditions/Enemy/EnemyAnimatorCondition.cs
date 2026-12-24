@@ -11,9 +11,6 @@ namespace loaforcsSoundAPI.LethalCompany.Conditions.Enemy;
 
 [SoundAPICondition("LethalCompany:enemy:animator")]
 public sealed class EnemyAnimatorCondition : AnimatorCondition<EnemyContext> {
-    /// <inheritdoc/>
-    protected override string ValidateWarnMessage => $"A parameter for an EnemyAnimatorCondition in SoundPack '{Pack.Name}' is empty or missing!";
-
     [CanBeNull]
     public List<EnemyContentReference> EnemyName { get; private set; }
 
