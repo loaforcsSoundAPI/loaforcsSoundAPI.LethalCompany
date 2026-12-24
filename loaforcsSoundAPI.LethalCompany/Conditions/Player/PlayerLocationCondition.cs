@@ -1,4 +1,5 @@
-﻿using GameNetcodeStuff;
+﻿using System.Collections.Generic;
+using loaforcsSoundAPI.Core.Data;
 using loaforcsSoundAPI.LethalCompany.Conditions.Contexts;
 using loaforcsSoundAPI.SoundPacks.Data.Conditions;
 
@@ -6,29 +7,46 @@ namespace loaforcsSoundAPI.LethalCompany.Conditions.Player;
 
 [SoundAPICondition("LethalCompany:player:location")]
 public class PlayerLocationCondition : Condition<PlayerContext> {
-	public enum LocationType {
-		INSIDE,
-		ON_SHIP,
-		OUTSIDE
-	}
-    
-	public LocationType Value { get; internal set; }
+	public List<LocationType> Value { get; private set; }
 
-	protected override bool EvaluateWithContext(PlayerContext context) {
-		if(!context.Player) return false;
-		if(context.Player.isPlayerDead) return false;
-		if(context.Player.isInsideFactory) {
-			return Value == LocationType.INSIDE;
-		}
-		if(StartOfRound.Instance.shipBounds.bounds.Contains(context.Player.transform.position)) {
-			return Value == LocationType.ON_SHIP;
-		}
-		return Value == LocationType.OUTSIDE;
+	/// <inheritdoc/>
+	public override bool EvaluateWithContext(PlayerContext context) {
+		if (!context.Player) return false;
+		if (context.Player.isPlayerDead) return false;
+
+		LocationType currentLocation = context.Player.isInsideFactory ? LocationType.INSIDE
+			: context.Player.isInHangarShipRoom ? LocationType.IN_SHIP
+			: context.Player.isInElevator ? LocationType.ON_SHIP
+			: LocationType.OUTSIDE;
+
+		return Value.FindIndex(it => it == currentLocation) != -1;
 	}
 
-	protected override bool EvaluateFallback(IContext context) {
-		if (!GameNetworkManager.Instance) return false;
-		return EvaluateWithContext(new PlayerContext(GameNetworkManager.Instance.localPlayerController));
+	/// <inheritdoc/>
+	public override bool EvaluateFallback(IContext context) {
+		if (PlayerContext.FallbackPlayer == null) return false;
+		if (!PlayerContext.FallbackPlayer.Player) return false;
+
+		return EvaluateWithContext(PlayerContext.FallbackPlayer);
 	}
-	// todo: validate
+
+	/// <inheritdoc/>
+	public override List<IValidatable.ValidationResult> Validate() {
+		List<IValidatable.ValidationResult> results = base.Validate();
+
+		if (Value == null || Value.Count == 0) {
+			results.Add(
+				new IValidatable.ValidationResult(IValidatable.ResultType.FAIL, $"Value field for one \"LethalCompany:player:location\" condition in SoundPack '{Pack.Name}' is empty or missing!")
+			);
+		}
+
+		return results;
+	}
+}
+
+public enum LocationType : byte {
+	INSIDE,
+	IN_SHIP,
+	ON_SHIP,
+	OUTSIDE
 }
