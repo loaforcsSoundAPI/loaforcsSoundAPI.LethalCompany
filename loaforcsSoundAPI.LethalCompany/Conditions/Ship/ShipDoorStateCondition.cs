@@ -12,17 +12,17 @@ public class ShipDoorStateCondition : Condition<ShipDoorContext> {
     [CanBeNull]
     public bool? Closed { get; private set; }
 
-    [CanBeNull]
     public RangeOperator<float> DoorPower { get; private set; } = new(0.0f, 100.0f);
 
     public bool? Overheated { get; private set; }
 
     /// <inheritdoc/>
     public override bool EvaluateWithContext(ShipDoorContext context) {
+		if (!StartOfRound.Instance) return false;
         if (!context.ShipDoor) return false;
 
         bool result = !Closed.HasValue || StartOfRound.Instance.hangarDoorsClosed == Closed.Value;
-        if (result && DoorPower != null) {
+        if (result && DoorPower.Bounds != null) {
             result = DoorPower.EvaluateRange(context.ShipDoor.doorPower * 100.0f); // Evaluate value as a percentage.
         }
         if (result && Overheated.HasValue) {
@@ -44,7 +44,7 @@ public class ShipDoorStateCondition : Condition<ShipDoorContext> {
     public override List<IValidatable.ValidationResult> Validate() {
         List<IValidatable.ValidationResult> results = base.Validate();
 
-        if (DoorPower != null) {
+        if (DoorPower.Bounds != null) {
             results.AddRange(DoorPower.Validate());
         }
 

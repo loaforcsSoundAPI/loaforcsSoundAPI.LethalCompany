@@ -12,7 +12,6 @@ public class PlayerFearCondition : Condition {
 
     public bool? IsIncreasing { get; private set; } = null;
 
-    [CanBeNull]
     public RangeOperator<float> TimeSinceIncrease { get; private set; } = new(0.0f, float.PositiveInfinity);
 
     /// <inheritdoc/>
@@ -26,7 +25,7 @@ public class PlayerFearCondition : Condition {
         if (result && IsIncreasing.HasValue) {
             result = StartOfRound.Instance.fearLevelIncreasing == IsIncreasing.Value;
         }
-        if (result && TimeSinceIncrease != null) {
+        if (result && TimeSinceIncrease.Bounds != null) {
             TimeSinceIncrease.EvaluateRange(GameNetworkManager.Instance.localPlayerController.timeSinceFearLevelUp);
         }
 
@@ -38,7 +37,7 @@ public class PlayerFearCondition : Condition {
         List<IValidatable.ValidationResult> results = base.Validate();
 
         results.AddRange(Value.Validate());
-        if (TimeSinceIncrease != null) {
+        if (TimeSinceIncrease.Bounds != null) {
             results.AddRange(TimeSinceIncrease.Validate());
         }
 
