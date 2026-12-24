@@ -29,12 +29,15 @@ public class EnemyBehaviourStateCondition : Condition<EnemyContext> {
 
     /// <inheritdoc/>
     public override List<IValidatable.ValidationResult> Validate() {
+        List<IValidatable.ValidationResult> results = base.Validate();
+
+        results.AddRange(Value.Validate());
         if (EnemyName != null && EnemyName.Count == 0) {
-            return [
+            results.Add(
                 new IValidatable.ValidationResult(IValidatable.ResultType.FAIL, $"EnemyName field for one \"LethalCompany:enemy:behaviour_state\" condition in SoundPack '{Pack.Name}' is empty!")
-            ];
+            );
         }
 
-        return base.Validate();
+        return results;
     }
 }

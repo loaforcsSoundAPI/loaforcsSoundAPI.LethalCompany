@@ -1,4 +1,6 @@
+using System.Collections.Generic;
 using JetBrains.Annotations;
+using loaforcsSoundAPI.Core.Data;
 using loaforcsSoundAPI.LethalCompany.Conditions.Contexts;
 using loaforcsSoundAPI.SoundPacks.Data;
 using loaforcsSoundAPI.SoundPacks.Data.Conditions;
@@ -36,5 +38,16 @@ public class ShipDoorStateCondition : Condition<ShipDoorContext> {
         if (!ShipDoorContext.FallbackShipDoor.ShipDoor) return false;
 
         return EvaluateWithContext(ShipDoorContext.FallbackShipDoor);
+    }
+
+    /// <inheritdoc/>
+    public override List<IValidatable.ValidationResult> Validate() {
+        List<IValidatable.ValidationResult> results = base.Validate();
+
+        if (DoorPower != null) {
+            results.AddRange(DoorPower.Validate());
+        }
+
+        return results;
     }
 }

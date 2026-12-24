@@ -21,13 +21,15 @@ public class ShipStateCondition : Condition {
 
 	/// <inheritdoc/>
 	public override List<IValidatable.ValidationResult> Validate() {
+		List<IValidatable.ValidationResult> results = base.Validate();
+
 		if (Value == null || Value.Count == 0) {
-			return [
+			results.Add(
 				new IValidatable.ValidationResult(IValidatable.ResultType.FAIL, $"Value field for one \"LethalCompany:ship:state\" condition in SoundPack '{Pack.Name}' is empty or missing!")
-			];
+			);
 		}
 
-		return [];
+		return results;
 	}
 }
 

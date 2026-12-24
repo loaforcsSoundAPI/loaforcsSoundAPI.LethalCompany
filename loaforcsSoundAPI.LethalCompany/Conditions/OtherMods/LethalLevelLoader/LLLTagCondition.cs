@@ -33,14 +33,16 @@ public class LLLTagCondition<T>(Func<T> generator) : Condition where T : Extende
 		return true;
 	}
 
-    /// <inheritdoc/>
-    public override List<IValidatable.ValidationResult> Validate() {
-        if (Value == null || Value.Count == 0) {
-            return [
-                new IValidatable.ValidationResult(IValidatable.ResultType.FAIL, $"Value field for one LLLTagCondition of type '{typeof(T).GetType()}' in SoundPack '{Pack.Name}' is empty or missing!")
-            ];
-        }
+	/// <inheritdoc/>
+	public override List<IValidatable.ValidationResult> Validate() {
+		List<IValidatable.ValidationResult> results = base.Validate();
 
-        return [];
-    }
+		if (Value == null || Value.Count == 0) {
+			results.Add(
+				new IValidatable.ValidationResult(IValidatable.ResultType.FAIL, $"Value field for one LLLTagCondition of type '{typeof(T).GetType()}' in SoundPack '{Pack.Name}' is empty or missing!")
+			);
+		}
+
+		return results;
+	}
 }

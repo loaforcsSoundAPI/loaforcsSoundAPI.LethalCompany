@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using loaforcsSoundAPI.Core.Data;
 using loaforcsSoundAPI.LethalCompany.Conditions.Contexts;
 using loaforcsSoundAPI.SoundPacks.Data;
 using loaforcsSoundAPI.SoundPacks.Data.Conditions;
@@ -23,5 +25,14 @@ public class ItemValueCondition : Condition<ItemContext> {
         if (!ItemContext.LastItemCollected.Item) return false;
 
         return EvaluateWithContext(ItemContext.LastItemCollected);
+    }
+
+    /// <inheritdoc/>
+    public override List<IValidatable.ValidationResult> Validate() {
+        List<IValidatable.ValidationResult> results = base.Validate();
+
+        results.AddRange(Value.Validate());
+
+        return results;
     }
 }

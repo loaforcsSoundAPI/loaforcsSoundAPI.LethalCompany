@@ -35,12 +35,14 @@ public class DawnTagCondition<T>(Func<T> generator) : Condition where T : DawnBa
 
     /// <inheritdoc/>
     public override List<IValidatable.ValidationResult> Validate() {
+        List<IValidatable.ValidationResult> results = base.Validate();
+
         if (Value == null || Value.Count == 0) {
-            return [
+            results.Add(
                 new IValidatable.ValidationResult(IValidatable.ResultType.FAIL, $"Value field for one DawnTagCondition of type '{typeof(T).GetType()}' in SoundPack '{Pack.Name}' is empty or missing!")
-            ];
+            );
         }
 
-        return [];
+        return results;
     }
 }

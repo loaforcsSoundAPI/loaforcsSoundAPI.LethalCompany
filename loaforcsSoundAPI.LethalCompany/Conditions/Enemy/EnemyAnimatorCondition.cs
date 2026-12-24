@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using JetBrains.Annotations;
+using loaforcsSoundAPI.Core.Data;
 using loaforcsSoundAPI.LethalCompany.Conditions.Contexts;
 using loaforcsSoundAPI.LethalCompany.Data;
 using loaforcsSoundAPI.SoundPacks.Conditions;
@@ -36,5 +37,18 @@ public sealed class EnemyAnimatorCondition : AnimatorCondition<EnemyContext> {
         animator = context.Enemy.creatureAnimator;
 
         return animator;
+    }
+
+    /// <inheritdoc/>
+    public override List<IValidatable.ValidationResult> Validate() {
+        List<IValidatable.ValidationResult> results = base.Validate();
+
+        if (EnemyName != null && EnemyName.Count == 0) {
+            results.Add(
+                new IValidatable.ValidationResult(IValidatable.ResultType.WARN, $"EnemyName field for one \"LethalCompany:enemy:animator\" condition in SoundPack '{Pack.Name}' is empty!")
+            );
+        }
+
+        return results;
     }
 }

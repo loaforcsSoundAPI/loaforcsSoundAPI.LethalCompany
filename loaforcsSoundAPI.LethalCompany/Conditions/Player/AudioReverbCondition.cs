@@ -28,12 +28,14 @@ public class AudioReverbCondition : Condition<PlayerContext> {
 
 	/// <inheritdoc/>
 	public override List<IValidatable.ValidationResult> Validate() {
+		List<IValidatable.ValidationResult> results = base.Validate();
+
 		if (Value == null || Value.Count == 0) {
-			return [
+			results.Add(
 				new IValidatable.ValidationResult(IValidatable.ResultType.FAIL, $"Value field for one \"LethalCompany:player:audio_reverb\" or \"LethalCompany:player:reverb_preset\" condition in SoundPack '{Pack.Name}' is empty or missing!")
-			];
+			);
 		}
 
-		return [];
+		return results;
 	}
 }

@@ -40,12 +40,15 @@ public class ApparatusStateCondition : Condition {
 
 	/// <inheritdoc/>
 	public override List<IValidatable.ValidationResult> Validate() {
+		List<IValidatable.ValidationResult> results = base.Validate();
+
 		if (!Value.HasValue) {
-			return [
+			results.Add(
 				new IValidatable.ValidationResult(IValidatable.ResultType.FAIL, $"Value field for one \"LethalCompany:apparatus_state\" condition in SoundPack '{Pack.Name}' is empty or missing!")
-			];
+			);
 		}
-		return [];
+
+		return results;
 	}
 }
 

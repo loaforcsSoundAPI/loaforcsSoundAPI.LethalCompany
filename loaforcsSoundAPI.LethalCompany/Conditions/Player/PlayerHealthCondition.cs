@@ -1,4 +1,6 @@
-﻿using loaforcsSoundAPI.SoundPacks.Data;
+﻿using System.Collections.Generic;
+using loaforcsSoundAPI.Core.Data;
+using loaforcsSoundAPI.SoundPacks.Data;
 using loaforcsSoundAPI.SoundPacks.Data.Conditions;
 
 namespace loaforcsSoundAPI.LethalCompany.Conditions.Player;
@@ -14,5 +16,14 @@ public class PlayerHealthCondition : Condition {
 		if (GameNetworkManager.Instance.localPlayerController.isPlayerDead) return false;
 
 		return Value.EvaluateRange(GameNetworkManager.Instance.localPlayerController.health);
+	}
+
+	/// <inheritdoc/>
+	public override List<IValidatable.ValidationResult> Validate() {
+		List<IValidatable.ValidationResult> results = base.Validate();
+
+		results.AddRange(Value.Validate());
+
+		return results;
 	}
 }

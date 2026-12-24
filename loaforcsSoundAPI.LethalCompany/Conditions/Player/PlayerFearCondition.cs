@@ -1,4 +1,6 @@
+using System.Collections.Generic;
 using JetBrains.Annotations;
+using loaforcsSoundAPI.Core.Data;
 using loaforcsSoundAPI.SoundPacks.Data;
 using loaforcsSoundAPI.SoundPacks.Data.Conditions;
 
@@ -29,5 +31,17 @@ public class PlayerFearCondition : Condition {
         }
 
         return result;
+    }
+
+    /// <inheritdoc/>
+    public override List<IValidatable.ValidationResult> Validate() {
+        List<IValidatable.ValidationResult> results = base.Validate();
+
+        results.AddRange(Value.Validate());
+        if (TimeSinceIncrease != null) {
+            results.AddRange(TimeSinceIncrease.Validate());
+        }
+
+        return results;
     }
 }

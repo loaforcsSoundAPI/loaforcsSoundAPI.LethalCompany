@@ -1,4 +1,6 @@
-﻿using loaforcsSoundAPI.SoundPacks.Data;
+﻿using System.Collections.Generic;
+using loaforcsSoundAPI.Core.Data;
+using loaforcsSoundAPI.SoundPacks.Data;
 using loaforcsSoundAPI.SoundPacks.Data.Conditions;
 using UnityEngine.SceneManagement;
 
@@ -14,5 +16,14 @@ public class CurrentTimeCondition : Condition {
         if (!TimeOfDay.Instance) return false;
 
         return Value.EvaluateRange(TimeOfDay.Instance.globalTime);
+    }
+
+    /// <inheritdoc/>
+    public override List<IValidatable.ValidationResult> Validate() {
+        List<IValidatable.ValidationResult> results = base.Validate();
+
+        results.AddRange(Value.Validate());
+
+        return results;
     }
 }
